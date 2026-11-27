@@ -1,5 +1,7 @@
-from django.shortcuts import render, redirect, get_object_or_404
+﻿from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import Product, Category, Customer, Order, OrderItem
 from .forms import ProductForm, CategoryForm, CustomerCheckoutForm, OrderStatusForm
 
@@ -86,3 +88,22 @@ def order_list(request):
             form.save()
             return redirect('order_list')
     return render(request, 'store/order_list.html', {'orders': orders, 'status_choices': Order.STATUS_CHOICES})
+
+def register_view(request):
+    form = UserCreationForm(request.POST or None)
+    if form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect('product_list')
+    return render(request, 'store/auth_form.html', {'form': form, 'title': 'Create an Account', 'btn_text': 'Register'})
+
+def login_view(request):
+    form = AuthenticationForm(request, data=request.POST or None)
+    if form.is_valid():
+        login(request, form.get_user())
+        return redirect('product_list')
+    return render(request, 'store/auth_form.html', {'form': form, 'title': 'Welcome Back - Sign In', 'btn_text': 'Login'})
+
+def logout_view(request):
+    logout(request)
+    return redirect('product_list')
