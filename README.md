@@ -1,20 +1,25 @@
-# OnlineShoppingSystem
+﻿# OnlineShoppingSystem
 
-## Group Members
-1. Axmed Faysal Axmed
-2. Sumaya Ibrahim Ali
-3. Khadar Salaad Axmed
-4. Mumtaas Cabdi Ibraahib
-5. Barwaqo Cabdilahi Meecaad
-6. Zaki Hasan Dool
+## Developer
+- **Name:** Sumaya Ibrahim Ali
+
+## Project Description
+A full-stack Django Online Shopping System featuring product and category management (CRUD), search and category filtering, session-based shopping cart, customer checkout, order status tracking, and user authentication.
 
 ## Features
-- Product and Category Management (Full CRUD with Form Validation)
-- Real-time Search and Category Filtering
-- Session-based Shopping Cart
-- Customer Checkout and Order Status Tracking
+- **Product & Category Management:** Create, read, update, and delete products and categories with form validation.
+- **Search & Filter:** Real-time product search by name/description and filtering by category.
+- **Shopping Cart & Checkout:** Session-based cart with automatic stock deduction upon order placement.
+- **Order Tracking:** Manage and update customer order statuses (Pending, Processing, Shipped, Delivered).
+- **Authentication:** User registration, login, and logout system.
 
-## Setup Instructions
+## Technologies Used
+- Python & Django
+- SQLite3 Database
+- HTML5, CSS3 & Bootstrap 5
+
+## Setup & Installation
 1. Install Django: `pip install django`
-2. Apply migrations: `python manage.py makemigrations && python manage.py migrate`
-3. Run server: `python manage.py runserver`
+2. Run migrations: `python manage.py makemigrations && python manage.py migrate`
+3. Start development server: `python manage.py runserver`
+4. Open `http://127.0.0` in your browser.
