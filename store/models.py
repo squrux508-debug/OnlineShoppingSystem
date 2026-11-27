@@ -35,3 +35,5 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField(default=1)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     def __str__(self): return f"{self.quantity} x {self.product.name}"
+    class Meta:
+        ordering = ['-created_at']
